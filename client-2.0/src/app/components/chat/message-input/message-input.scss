@@ -11,4 +11,53 @@
   color: var(--secondaryText);
   background: #ffffff;
   box-shadow: 0 2px 8px rgba(31, 45, 80, 0.04);
+  font-size: 0.8rem;
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  height: 1.5em;
+  line-height: 1.5em;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  min-width: 0;
+  outline: none;
+}
+
+.mes-input__send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--primaryAccent);
+  color: #ffffff;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.mes-input__send:hover {
+  filter: brightness(0.9);
+}
+
+.mes-input__send:active {
+  transform: translateY(2px);
+}
+
+.mes-input__send:focus-visible {
+  outline: 2px solid var(--primaryAccent);
+  outline-offset: 3px;
+}
+
+.mes-input__send svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
 }
