@@ -1,7 +1,11 @@
 <div class="mes-input">
-    <textarea></textarea>
+    <textarea
+        [value]="draft()"
+        (input)="onInput($event)"
+        (keydown.enter)="onEnter($event)"
+    ></textarea>
 
-    <button class="mes-input__send" type="button" aria-label="Send message">
+    <button class="mes-input__send" type="button" aria-label="Send message" (click)="submit()">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
             <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
         </svg>
