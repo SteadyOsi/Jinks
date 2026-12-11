@@ -1,0 +1,4 @@
+**/node_modules
+*.db
+.git
+client-2.0
