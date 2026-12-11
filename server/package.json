@@ -11,12 +11,10 @@
   "license": "ISC",
   "dependencies": {
     "@types/better-sqlite3": "^7.6.13",
-    "agron": "^0.1.5",
     "argon2": "^0.44.0",
     "better-sqlite3": "^12.10.0",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "sqlite3": "^6.0.1"
+    "express": "^5.2.1"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
