@@ -1,4 +1,5 @@
 **/node_modules
 **/*.db
 .git
-client-2.0
+client-2.0/dist
+client-2.0/.angular
