@@ -27,7 +27,7 @@ export class Chat {
       return;
     } else {
       // Hard-coded as user 2 until there is a login.
-      this.messageService.SendMessage(this.currentConversationId, 2, content).subscribe({
+      this.messageService.SendMessage(this.currentConversationId, 1, content).subscribe({
         next: (res) => {
           // Signals need a new array, so copy the list and add the saved message.
           this.messages.update((msgs) => [...msgs, res.message]);

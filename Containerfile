@@ -9,4 +9,6 @@ COPY server/ ./
 
 EXPOSE 3000
 
+ENV DB_PATH=/data/jinksData.db
+
 CMD ["npm", "run", "dev"]

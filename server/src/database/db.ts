@@ -4,7 +4,9 @@ import Database from "better-sqlite3";
 // foreign-key settings, and SQLite configuration. The relative path is resolved
 // from the process working directory; deployment configuration should replace it
 // with an environment-specific absolute path.
-const db = new Database("jinksData.db", {
+const dbPath = process.env.DB_PATH ?? "jinksData.db";
+
+const db = new Database(dbPath, {
     // SQL tracing is useful while developing, but can leak application data in
     // production logs. Keep it disabled outside the development environment.
     verbose: process.env.NODE_ENV === "development" ? console.log : undefined,
