@@ -21,7 +21,7 @@ RUN npm ci
 COPY server/ ./
 
 # Take only the built files from stage 1.
-COPY --from=client-build /client/??? ./public
+COPY --from=client-build /client/dist/client-2.0/browser ./public
 
 ENV DB_PATH=/data/jinksData.db
 RUN mkdir -p /data
