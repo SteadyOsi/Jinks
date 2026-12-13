@@ -10,13 +10,13 @@ export class Conversation {
 
   // Fetch the compact data used to populate the sidebar conversation list.
   getThumbNail() {
-    return this.http.get<ConversationPreview[]>('http://localhost:3000/conversations/preview');
+    return this.http.get<ConversationPreview[]>('/api/conversations/preview');
   }
 
   // Fetch one conversation together with its messages for the chat pane.
   getConversation(conversationID: number) {
     return this.http.get<ConversationDetails>(
-      `http://localhost:3000/conversations/${conversationID}`,
+      `/api/conversations/${conversationID}`,
     );
   }
 }

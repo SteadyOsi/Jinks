@@ -21,6 +21,6 @@ export class Message {
       senderID: senderID,
       content: content,
     };
-    return this.http.post<SendMessageResponse>('http://localhost:3000/messages', body);
+    return this.http.post<SendMessageResponse>('/messages', body);
   }
 }

@@ -15,17 +15,15 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-        res.send("server is running");
+app.get("/api/health", (req, res) => {
+    res.send("server is running");
 });
 
 // Mount each feature's endpoints under its own URL prefix.
-app.use("/messages/", messageRouter);
-app.use("/user/", userRouter);
-app.use("/conversations/", conversationRouter);
+app.use("/api/messages/", messageRouter);
+app.use("/api/user/", userRouter);
+app.use("/api/conversations/", conversationRouter);
 
 app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
-
-// TODO: expose a route that returns messages for a conversation.
