@@ -1,10 +1,10 @@
 import db from "./db";
 
 export function initaliseDbTables() {
-        // This bootstrap is deliberately idempotent so it is safe to run on every
-        // application start. It creates a usable fresh database, while migrations
-        // should be used for changes to existing deployed databases.
-        db.exec(`
+    // This bootstrap is deliberately idempotent so it is safe to run on every
+    // application start. It creates a usable fresh database, while migrations
+    // should be used for changes to existing deployed databases.
+    db.exec(`
         -- Authentication identity and account profile storage.
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,6 +49,14 @@ export function initaliseDbTables() {
             FOREIGN KEY(conversationID)
                 REFERENCES conversations(id)
                 ON DELETE CASCADE
+        );
+
+        -- Insted of using a JWT (Json web token) We are using a Database implimented Session.
+        -- It makes more sense for a monolith
+        CREATE TABLE sessions (
+            id TEXT PRIMARY KEY, -- SHA-256 hash of the token, never the token itself
+            userID INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            expiresAt TEXT NOT NULL
         );
 
         -- Supports chronological message reads filtered by conversation ID.
