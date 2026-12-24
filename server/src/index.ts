@@ -20,7 +20,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // Mount each feature's endpoints under its own URL prefix.
-app.use("/api/auth", authenticationRouter)
+//app.use("/api/auth", authenticationRouter)
 app.use("/api/messages/", messageRouter);
 app.use("/api/user/", userRouter);
 app.use("/api/conversations/", conversationRouter);
