@@ -53,7 +53,7 @@ export function initaliseDbTables() {
 
         -- Insted of using a JWT (Json web token) We are using a Database implimented Session.
         -- It makes more sense for a monolith
-        CREATE TABLE sessions (
+        CREATE TABLE IF NOT EXISTS sessions (
             id TEXT PRIMARY KEY, -- SHA-256 hash of the token, never the token itself
             userID INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
             expiresAt TEXT NOT NULL
