@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
+import { LoginCard } from '../../components/login-card/login-card';
 
 @Component({
-  imports: [],
+  standalone: true,
+  imports: [ LoginCard ],
   selector: 'app-login-page',
   styleUrl: './login-page.scss',
   templateUrl: './login-page.html',
