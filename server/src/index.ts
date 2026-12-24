@@ -1,5 +1,5 @@
 import express from "express";
-import cors from "cors";
+import authenticationRouter from "./services/auth/authentication"
 import messageRouter from "./services/messages/routes";
 import userRouter from "./services/users/routes";
 import conversationRouter from "./services/conversations/routes";
@@ -20,6 +20,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // Mount each feature's endpoints under its own URL prefix.
+app.use("/api/auth", authenticationRouter)
 app.use("/api/messages/", messageRouter);
 app.use("/api/user/", userRouter);
 app.use("/api/conversations/", conversationRouter);
