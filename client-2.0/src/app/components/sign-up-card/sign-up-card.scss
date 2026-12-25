@@ -1,0 +1,168 @@
+:host {
+    display: block;
+    width: min(380px, 100% - 32px); // caps the card and keeps a gutter on small screens
+}
+
+.sign-up-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    background-color: var(--secondary);
+    box-shadow: 0 2px 8px rgba(31, 45, 80, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-logo {
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-logo img {
+    width: 70px;
+    height: auto;
+}
+
+.username-block,
+.password-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.username-block label,
+.password-block label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.input-text-fields {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: text;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.input-text-fields:focus {
+    outline: none;
+    border-color: var(--primaryAccent);
+    box-shadow: 0 0 0 3px rgba(33, 131, 107, 0.2);
+}
+
+.submit button,
+.go-back button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit button {
+    padding: 11px 14px;
+    background-color: var(--primaryAccent);
+    color: #ffffff;
+    font-size: 0.95rem;
+    transition:
+        filter 0.15s ease,
+        transform 0.15s ease;
+}
+
+.submit button:hover {
+    filter: brightness(0.9);
+}
+
+.submit button:active {
+    transform: translateY(1px);
+}
+
+.go-back {
+    margin-top: -10px; // sits closer to the log in button than the card gap allows
+}
+
+.go-back button {
+    padding: 8px 14px;
+    background-color: transparent;
+    color: var(--primaryAccent);
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease;
+}
+
+.go-back button:hover {
+    background-color: var(--tertiary);
+}
+
+.submit button:focus-visible,
+.go-back button:focus-visible {
+    outline: 2px solid var(--primaryAccent);
+    outline-offset: 2px;
+}
+
+// ---------- Animations ----------
+
+$stagger: 70ms; // delay between each row of the card appearing
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+}
+
+@keyframes row-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@keyframes logo-pop {
+    from {
+        transform: scale(0.6) rotate(-8deg);
+    }
+}
+
+// Only animate for people who haven't asked their system to reduce motion.
+@media (prefers-reduced-motion: no-preference) {
+    .sign-up-card {
+        animation: card-in 0.45s ease-out backwards;
+
+        // Logo, username, password, log in, sign up: each starts a little after the last.
+        @for $i from 1 through 5 {
+            > :nth-child(#{$i}) {
+                animation: row-in 0.4s ease-out backwards;
+                animation-delay: 100ms + $i * $stagger;
+            }
+        }
+    }
+
+    .card-logo img {
+        // The curve overshoots slightly, which gives the logo its bounce.
+        animation: logo-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 170ms backwards;
+    }
+
+    .submit button:hover:not(:active) {
+        transform: translateY(-2px);
+    }
+}
+
+.username-block,
+.password-block {
+    label {
+        transition: color 0.15s ease;
+    }
+
+    &:focus-within label {
+        color: var(--primaryAccent);
+    }
+}
