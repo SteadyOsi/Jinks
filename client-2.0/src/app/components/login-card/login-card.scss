@@ -1,4 +1,22 @@
-.CardLogo img {
+.loginCard {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    background-color: var(--secondary);
+    box-shadow: 0 2px 8px rgba(31, 45, 80, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cardLogo {
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cardLogo img {
     width: 70px;
     height: auto;
 }
