@@ -5,4 +5,49 @@
     align-items: center;
     min-height: 100vh;
     background-color: var(--tertiary);
+    position: relative;
+    isolation: isolate; // keeps the z-index: -1 glows above this background
+    overflow: hidden;
+
+    // Two soft green glows that drift slowly behind the card.
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(55, 155, 119, 0.22), transparent 70%);
+    }
+
+    &::before {
+        top: -140px;
+        left: -120px;
+    }
+
+    &::after {
+        right: -120px;
+        bottom: -140px;
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate(var(--drift-x), var(--drift-y)) scale(1.15);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .login-page::before {
+        --drift-x: 80px;
+        --drift-y: 60px;
+        animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .login-page::after {
+        --drift-x: -80px;
+        --drift-y: -60px;
+        animation: drift 18s ease-in-out infinite alternate;
+    }
 }
