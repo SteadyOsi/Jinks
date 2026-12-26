@@ -70,7 +70,7 @@ export function updateUserPassword(userid: number, newPassword: string){
     return result;
 }
 
-export function updateUserEmail(userid: number, newEmail: string){
+export function updateUserEmail(userid: number, newEmail: string | null){
      const stmt = db.prepare(`
         UPDATE users
         SET email = ?

@@ -3,6 +3,15 @@ import { User } from "./types";
 import { createUser, getUserById, deleteUser, updateUserName, updateUserEmail, updateUserPassword } from "./repository";
 import argon2 from "argon2";
 
+// Email is optional. Blank values become NULL rather than "" because the UNIQUE
+// constraint allows many NULLs but only one empty string.
+// Returns undefined when the value is not a valid type.
+function normalizeEmail(email: unknown): string | null | undefined {
+    if (email === undefined || email === null) return null;
+    if (typeof email !== "string") return undefined;
+    return email.trim() || null;
+}
+
 export function getUser(req: Request, res: Response){
     // IDs originate in the URL and must be parsed and validated before querying.
     const userId = Number(req.params.userID);
@@ -42,20 +51,23 @@ export function delUser(req: Request, res: Response){
 }
 
 export async function addUser(req: Request, res: Response){
+    const email = normalizeEmail(req.body.email);
+    if (email === undefined) {
+        return res.status(400).json({ error: "email must be a string" });
+    }
+
     // Validate required account fields at the HTTP boundary before hashing or
     // writing to the database. Normalizing whitespace keeps stored profile values
     // consistent while Argon2 prevents plaintext password persistence.
     if(typeof req.body.userName === "string"
-        && typeof req.body.email === "string"
         && typeof req.body.password === "string"
         && req.body.userName.trim() !== ""
-        && req.body.email.trim() !== ""
         && req.body.password.trim() !== ""){
 
         const newUser: User = {
             userID: -1,
             username: req.body.userName.trim(),
-            email: req.body.email.trim(),
+            email,
             password: await argon2.hash(req.body.password)
         };
 
@@ -73,7 +85,7 @@ export async function addUser(req: Request, res: Response){
         });
     }
 
-    return res.status(400).json({ error: "username, email, and password are required" });
+    return res.status(400).json({ error: "username and password are required" });
 }
 
 export async function updateUser(req: Request, res: Response) {
@@ -103,11 +115,13 @@ export async function updateUser(req: Request, res: Response) {
     }
 
     if (email !== undefined) {
-        if (typeof email !== "string" || email.trim() === "") {
-            return res.status(400).json({error: "email must be a non-empty string"});
+        // null or a blank string removes the stored email.
+        const newEmail = normalizeEmail(email);
+        if (newEmail === undefined) {
+            return res.status(400).json({error: "email must be a string or null"});
         }
 
-        const result = updateUserEmail(userId, email.trim());
+        const result = updateUserEmail(userId, newEmail);
         if (result.changes === 0) {
             return res.status(404).json({error: "data not found"});
         }
