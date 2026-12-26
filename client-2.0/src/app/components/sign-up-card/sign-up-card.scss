@@ -27,14 +27,16 @@
 }
 
 .username-block,
-.password-block {
+.password-block,
+.confirm-password-block {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
 .username-block label,
-.password-block label {
+.password-block label,
+.confirm-password-block label {
     font-size: 0.85rem;
     font-weight: 600;
 }
@@ -157,7 +159,8 @@ $stagger: 70ms; // delay between each row of the card appearing
 }
 
 .username-block,
-.password-block {
+.password-block,
+.confirm-password-block {
     label {
         transition: color 0.15s ease;
     }
