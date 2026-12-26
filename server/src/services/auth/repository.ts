@@ -1,17 +1,17 @@
 import { loginDetails } from "./types";
-import db from "../../database/db"
+import db from "../../database/db";
 
-export function getUserLoginValid(userDeets: loginDetails) {
-    console.log(userDeets);
+export function getUserHash(username: string): string | undefined {
+    console.log(username);
 
     const stmt = db.prepare(`
-        SELECT *
-        FROM users
-        WHERE users.username = ? AND users.password = ?;
+        SELECT u.password
+        FROM users u
+        WHERE u.username = ?;
     `);
 
-    const result = stmt.get(userDeets.username, userDeets.password);
-    console.log(result);
+    const row = stmt.get(username) as { password: string } | undefined;
+    console.log(row);
 
-    return result;
+    return row?.password;
 }
