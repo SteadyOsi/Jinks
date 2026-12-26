@@ -61,7 +61,7 @@
 }
 
 .submit button,
-.go-back button {
+.go-back a {
     width: 100%;
     border: 0;
     border-radius: 8px;
@@ -92,7 +92,11 @@
     margin-top: -10px; // sits closer to the log in button than the card gap allows
 }
 
-.go-back button {
+.go-back a {
+    display: block; // links are inline by default, which ignores width
+    box-sizing: border-box; // keeps the padding inside the 100% width
+    text-align: center;
+    text-decoration: none;
     padding: 8px 14px;
     background-color: transparent;
     color: var(--primaryAccent);
@@ -100,12 +104,12 @@
     transition: background-color 0.15s ease;
 }
 
-.go-back button:hover {
+.go-back a:hover {
     background-color: var(--tertiary);
 }
 
 .submit button:focus-visible,
-.go-back button:focus-visible {
+.go-back a:focus-visible {
     outline: 2px solid var(--primaryAccent);
     outline-offset: 2px;
 }
